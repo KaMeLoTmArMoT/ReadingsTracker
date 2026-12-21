@@ -11,6 +11,7 @@ ReadingsTracker - browser-only single-page app for utility meter readings: yearl
 | Preview build | `npm run preview` |
 | Lint check | `npm run lint` (biome check .) |
 | Format | `npm run format` |
+| Unit tests | `npm run test` (vitest run) |
 
 ## Conventions
 

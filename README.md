@@ -61,7 +61,10 @@ npm run dev
 npm run lint
 npm run format
 
-# 5. Build for production
+# 5. Run unit tests with Vitest
+npm run test
+
+# 6. Build for production
 npm run build
 ```
 
