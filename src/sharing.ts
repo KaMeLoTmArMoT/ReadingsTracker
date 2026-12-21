@@ -181,8 +181,8 @@ export function openSharingModal(): void {
     if (!modalOverlay) return;
 
     const hasLink = !!activePage.shareToken;
-    const shareUrl = hasLink
-      ? `${window.location.origin}${window.location.pathname}?share=${activePage.shareToken}`
+    const shareUrl = activePage.shareToken
+      ? `${window.location.origin}${window.location.pathname}?share=${encodeURIComponent(activePage.shareToken)}`
       : "";
     const isSharedUsersLimitReached =
       activePage.sharedUsers.length >= MAX_SHARED_USERS_PER_PAGE;

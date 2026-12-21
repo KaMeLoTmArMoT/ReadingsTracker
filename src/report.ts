@@ -1,4 +1,8 @@
-import { getActiveMonthForecast, groupEntriesByYear } from "./calculations";
+import {
+  getActiveMonthForecast,
+  groupEntriesByYear,
+  toUTCDate,
+} from "./calculations";
 import { escapeHtml } from "./state";
 import type { CategoryDataset, ChartInstance } from "./types";
 
@@ -24,7 +28,7 @@ export function buildCategoryReportData(
 ): ReportData | null {
   const sorted = [...ds.entries]
     .filter((e) => e.date && Number.isFinite(Number(e.value)))
-    .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+    .sort((a, b) => toUTCDate(a.date).getTime() - toUTCDate(b.date).getTime());
 
   if (!sorted.length) return null;
 

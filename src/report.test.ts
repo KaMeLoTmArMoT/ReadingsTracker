@@ -9,19 +9,15 @@ import type { CategoryDataset } from "./types";
 describe("report helpers", () => {
   it("returns null when category has no valid entries", () => {
     const empty: CategoryDataset = {
-      id: "gas",
       name: "Gas",
       entries: [],
-      color: "#fff",
     };
     expect(buildCategoryReportData("Home", empty)).toBeNull();
   });
 
   it("builds report data with delta, forecast, and year growth", () => {
     const ds: CategoryDataset = {
-      id: "gas",
       name: "Gas",
-      color: "#fff",
       entries: [
         { date: "2025-04-01", value: 100 },
         { date: "2025-04-10", value: 150 },

@@ -252,7 +252,9 @@ export function addSyntheticDec31ForClosedYears(
       yearGroups[year] = [
         ...list,
         { date: `${year}-12-31`, value: syntheticValue },
-      ].sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+      ].sort(
+        (a, b) => toUTCDate(a.date).getTime() - toUTCDate(b.date).getTime(),
+      );
     }
   }
 }
@@ -273,7 +275,7 @@ export function getEffectiveEntries(
 ): EffectiveReadingEntry[] {
   const sorted = [...entries]
     .filter((e) => e.date)
-    .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+    .sort((a, b) => toUTCDate(a.date).getTime() - toUTCDate(b.date).getTime());
 
   if (!sorted.length) return [];
 

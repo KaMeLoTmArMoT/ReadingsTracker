@@ -155,8 +155,8 @@ describe("getActiveMonthForecast", () => {
 describe("findDateAtLevel", () => {
   it("interpolates crossing date and returns null if level is never reached", () => {
     const points = [
-      { x: toUTCDate("2025-01-01"), y: 0 },
-      { x: toUTCDate("2025-01-11"), y: 100 },
+      { x: "2025-01-01", y: 0 },
+      { x: "2025-01-11", y: 100 },
     ];
     expect(findDateAtLevel(points, 50)?.toISOString()).toBe(
       "2025-01-06T00:00:00.000Z",
