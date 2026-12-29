@@ -1,6 +1,6 @@
 import {
   getActiveMonthForecast,
-  groupEntriesByYear,
+  interpolateValueAt,
   toUTCDate,
 } from "./calculations";
 import { escapeHtml } from "./state";
@@ -37,12 +37,12 @@ export function buildCategoryReportData(
   const delta = prev !== undefined ? latest.value - prev.value : undefined;
 
   const currentYear = latest.date.slice(0, 4);
-  const yearGroups = groupEntriesByYear(sorted);
-  const thisYearEntries = yearGroups[currentYear] || [];
-  let yearGrowth: number | undefined;
-  if (thisYearEntries.length > 0) {
-    yearGrowth = latest.value - thisYearEntries[0].value;
-  }
+  const jan1 = `${currentYear}-01-01`;
+  const first = sorted.findIndex((e) => e.date.startsWith(currentYear));
+  const yearStartValue =
+    first > 0 && sorted[first].date !== jan1
+      ? interpolateValueAt(toUTCDate(jan1), sorted[first - 1], sorted[first])
+      : sorted[first].value;
 
   const forecast = getActiveMonthForecast(sorted);
 
@@ -60,8 +60,7 @@ export function buildCategoryReportData(
     forecastMonthTotal: forecast
       ? Math.round(forecast.predictedMonth * 10) / 10
       : undefined,
-    yearGrowth:
-      yearGrowth !== undefined ? Math.round(yearGrowth * 10) / 10 : undefined,
+    yearGrowth: Math.round((latest.value - yearStartValue) * 10) / 10,
     currentYear,
   };
 }

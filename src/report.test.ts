@@ -33,6 +33,18 @@ describe("report helpers", () => {
     expect(data?.yearGrowth).toBe(50);
   });
 
+  it("counts consumption since January 1 when readings span New Year", () => {
+    const data = buildCategoryReportData("Home", {
+      name: "Electricity",
+      entries: [
+        { date: "2025-12-31", value: 4500 },
+        { date: "2026-01-02", value: 4507 },
+      ],
+    });
+    expect(data?.currentMonthConsumption).toBe(3.5);
+    expect(data?.yearGrowth).toBe(3.5);
+  });
+
   it("escapes HTML in formatted report text and strips tags for plain text", () => {
     const html = formatReportText({
       pageTitle: "<script>alert(1)</script>",
